@@ -81,6 +81,16 @@
     });
     input.addEventListener('input',()=>{if(stack.classList.contains('inspecting'))select(0)});
   }
+  if(one('.drive')) {
+    const drive=one('.drive'), handle=one('.drive input');
+    const update=()=>{
+      drive.style.setProperty('--reveal',handle.value+'%');
+      handle.setAttribute('aria-valuetext',handle.value+'% of the internal view visible');
+    };
+    handle.disabled=false;
+    handle.addEventListener('input',update);
+    update();
+  }
   if(one('.gallery')) {
     const d=one('dialog'),pane=one('.pane'),image=one('.pane img'),mag=one('#mag');
     let index=0;
@@ -89,7 +99,7 @@
       mag.textContent=active?'Fit view':'Zoom in';
       if(active) {
         const key=image.getAttribute('src').split('/').pop().split('.')[0];
-        const position={lever:.83,fins:.73,assembled:.5,cradle:.55,side:.62,gearing:.62,forklift:.61};
+        const position={lever:.83,fins:.73,assembled:.5,cradle:.55,side:.62,exploded:.58,gearing:.62,forklift:.61};
         pane.scrollLeft=pane.scrollWidth*(position[key]||.5)-pane.clientWidth/2;
         pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
       }

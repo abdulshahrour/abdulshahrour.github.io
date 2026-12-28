@@ -188,6 +188,12 @@ dialog .pane{overflow:auto;overscroll-behavior:contain;display:grid;place-items:
 .snap svg{height:60px;width:100%;margin-top:12px;overflow:hidden}
 .demo :focus-visible{outline-color:#ffac7b}
 #receipt{max-width:100%}
+@media(min-width:1001px) and (max-height:820px){
+  .hero{padding:clamp(32px,5.6vh,46px) 0}
+  .top{padding:12px 0}
+  .tile .line{margin-top:16px}
+  .tile p{margin-bottom:12px}
+}
 @media(max-width:1000px){
   .hero{grid-template-columns:1fr;gap:16px}.hero h1{font-size:9.2vw}.hero p{max-width:100%}.project,.chapter,.bio{grid-template-columns:minmax(0,1fr);gap:22px}
   .project p,.project h1,.chapter h2{max-width:none}.chapter h2{text-wrap:pretty}.project h1{margin:8px 0 12px}.facts{font-size:16px}.tile h3{font-size:20px}.tile .meta{font-size:12px}

@@ -155,7 +155,7 @@ dialog .pane{overflow:auto;overscroll-behavior:contain;display:grid;place-items:
 .drive img,.drive input{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .drive img:nth-child(2){clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
 .drive i{position:absolute;left:var(--reveal);transform:translateX(-50%);height:100%;width:3px;background:white;box-shadow:0 0 6px #12243363}
-.drive i:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:white;color:var(--ink);display:grid;place-items:center;font:24px Arial;box-shadow:0 1px 10px #12243355}
+.drive:after{content:'↔';position:absolute;pointer-events:none;z-index:2;top:50%;left:clamp(24px,var(--reveal),calc(100% - 24px));transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:white;color:var(--ink);display:grid;place-items:center;font:24px Arial;box-shadow:0 1px 10px #12243355}
 .drive input{opacity:0;cursor:ew-resize;touch-action:pan-y}
 .drive:has(:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
 .compare figcaption .line{color:var(--ink);font-weight:bold}
@@ -171,7 +171,7 @@ dialog .pane{overflow:auto;overscroll-behavior:contain;display:grid;place-items:
 .stack.inspecting .active{opacity:1}
 .adjust{display:block;padding:12px 20px 18px;color:var(--muted)}
 .adjust span{font:13px var(--mono)}
-.adjust input{width:100%;margin:0;display:block;cursor:ew-resize;height:32px}
+.adjust input{width:100%;margin:9px 0 0;display:block;cursor:ew-resize;height:32px}
 .parts{margin-top:16px}
 .parts+figcaption{min-height:3em}
 .demo{background:#162923;color:#f5fff9;padding:clamp(16px,2.5vw,38px);border-radius:9px;min-width:0}
@@ -181,7 +181,7 @@ dialog .pane{overflow:auto;overscroll-behavior:contain;display:grid;place-items:
 .demo .small{color:#bee2ce}
 .demo button{background:#b8f9d4;color:#123023;font-weight:bold;padding:10px 16px;border-radius:5px;min-height:44px}
 .demo button:hover{background:white}
-.demo input{display:block;width:100%;height:36px;margin:2px 0 16px;accent-color:#9eeec7;cursor:ew-resize}
+.demo input{display:block;width:100%;height:36px;margin:10px 0 16px;accent-color:#9eeec7;cursor:ew-resize}
 .demo label{display:block;margin:24px 0 4px}
 .demo output{float:right;font-variant-numeric:tabular-nums}
 .demo .snap{border-top:1px solid #446451;margin-top:20px;padding-top:16px}

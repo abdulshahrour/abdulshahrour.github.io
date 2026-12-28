@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acoustic Guitar Replay · Abdul Shahrour</title>
+<meta name="description" content="I built a recorder that saves up to three minutes of what I just played.">
+<meta property="og:title" content="Acoustic Guitar Replay · Abdul Shahrour">
+<meta property="og:type" content="website">
+<meta property="og:description" content="I built a recorder that saves up to three minutes of what I just played.">
+<meta property="og:url" content="https://abdulshahrour.github.io/replay.html"><meta property="og:image" content="https://abdulshahrour.github.io/images/share-replay.webp">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abdulshahrour.github.io/replay.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="portfolio.js" defer></script><script src="replay.js" defer></script>
+</head>
+<body data-page="replay">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top line" id="top">
+<a class="brand" href="index.html" aria-label="Abdul Shahrour home"><img width="37" height="36" alt="" src="mark.svg"><span>Abdul Shahrour</span></a>
+<nav aria-label="Site"><a href="index.html#work">Projects</a><a href="about.html" >About</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="wrap" id="main" tabindex="-1"><a class="back" href="index.html#work">← All projects</a>
+    <section class="project"><div><div class="eyebrow">Personal project · In progress</div><h1>Acoustic Guitar Replay</h1><p>Sometimes I play a riff I like and forget it as soon as I try to repeat it. I wanted a record button I could press afterwards.</p></div>
+    <div class="demo" id="replay-demo" role="group" aria-label="Guitar replay simulation">
+  <div class="line">
+    <div>
+      <b>Replay</b>
+      <div class="small">Silent simulation</div>
+    </div>
+    <button type="button" id="motion" style="background:transparent;border:1px solid #81ae98;color:#dafbe8;font:14px var(--mono);padding:8px 12px" disabled>Pause</button>
+  </div>
+  <svg viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true" style="height:clamp(86px,10vw,124px);margin-top:18px;overflow:hidden">
+    <defs>
+      <pattern id="marks" width="60" height="120" patternUnits="userSpaceOnUse">
+        <path d="M0 0V120" stroke="#365346" stroke-width="2"/>
+      </pattern>
+      <clipPath id="selected"><rect id="window" x="480" width="240" height="120"/></clipPath>
+    </defs>
+    <rect width="720" height="120" fill="url(#marks)"/>
+    <path d="M0 60H720" stroke="#688b7b"/>
+    <g fill="#648777"><path id="signal"/></g>
+    <g clip-path="url(#selected)">
+      <rect width="720" height="120" fill="#b8f9d4" opacity=".12"/>
+      <use href="#signal" fill="#b8f9d4"/>
+    </g>
+    <path id="cut" d="M480 0V120" stroke="#dbffea" vector-effect="non-scaling-stroke"/>
+    <path d="M719 0V120" stroke="#dbffea" stroke-width="2"/>
+  </svg>
+  <div class="line small" aria-hidden="true"><span>−3:00</span><span>−2:00</span><span>−1:00</span><span>Now</span></div>
+  <label for="history">Clip length <output for="history" id="duration">60 s</output></label>
+  <input type="range" min="10" max="180" step="1" value="60" id="history" disabled>
+  <div class="line">
+    <button type="button" id="save" disabled>Clip last 60 s</button>
+    <span class="small" id="receipt" role="status">Demo only · No audio saved</span>
+  </div>
+  <div class="snap" hidden>
+    <div class="line"><b>Last clip</b><span class="small" id="clip-length"></span></div>
+    <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+      <path id="snapshot" fill="#b8f9d4"/>
+    </svg>
+  </div>
+  <noscript>Enable JavaScript to try the replay simulation.</noscript>
+</div>
+</section>
+    <dl class="facts"><div><dt>Built so far</dt><dd>Laptop recording prototype</dd></div><div><dt>Tools</dt><dd>JavaScript, Web Audio</dd></div><div><dt>Next test</dt><dd>Microphone placement</dd></div></dl>
+    <section class="chapter"><div><div class="eyebrow">01 / Recording</div><h2>The last three minutes</h2></div><div class="notes"><p>The app keeps a rolling window of audio in memory. I can set it anywhere from 10 seconds to three minutes. As I play, new samples replace the oldest ones. Pressing C saves the current window as a WAV file.</p><p>I tested the recorder and WAV export with synthetic input. The preview above shows which part of the waveform a clip would keep. It never accesses your microphone.</p></div></section><section class="chapter"><div><div class="eyebrow">02 / Hardware plan</div><h2>Where should the mic go?</h2></div><div class="notes"><p>My acoustic guitar has no built-in pickup. Before I print a mount, I’ll record the same passage near the neck joint, sound hole and bridge. I want to hear how much room noise comes through compared with a phone recording.</p><p>I’m planning a padded, removable clamp with an adjustable mic arm and a button wired to a Raspberry Pi Pico. One thing I want to check is whether the button click travels through the guitar into the recording.</p></div></section><section class="chapter"><div><div class="eyebrow">03 / Tuning</div><h2>One string at a time</h2></div><div class="notes"><p>I’ve checked the pitch detector against generated tones for the six open strings. Next I’ll compare its readings with a tuner on my guitar.</p><p>If the readings hold up, I’d like to try turning one tuning peg with a geared motor and checking the pitch after each small adjustment.</p></div></section>
+    <a class="next" href="archer.html"><span class="eyebrow">Next project</span><strong>Archer Bugblaster <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></strong></a></main>
+<section class="wrap contact" id="contact" tabindex="-1"><div><div class="eyebrow">Mississauga, ON</div><h2>Get in touch</h2></div>
+<div class="inline"><a href="mailto:ashahrou@uoguelph.ca">ashahrou@uoguelph.ca ↗</a><a href="https://www.linkedin.com/in/abdulshahrour/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/abdulshahrour">GitHub ↗</a>
+<button type="button" hidden id="copy" aria-live="polite">Copy email</button></div></section>
+<footer class="wrap bottom"><span>© Abdul Shahrour</span><a href="#top">Back to top ↑</a></footer>
+</body></html>

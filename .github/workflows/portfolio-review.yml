@@ -1,0 +1,22 @@
+name: Portfolio layout check
+on:
+  push:
+    branches: [portfolio-layout-review-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-review
+          path: review-images/
+          retention-days: 1

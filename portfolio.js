@@ -4,27 +4,16 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const page = document.body.dataset.page;
   if(page === 'index') {
-    const legacy = {archer:'archer',forklift:'forklift',replay:'replay',takeback:'replay',about:'about'};
+    const legacy = {archer:'archer',forklift:'forklift',replay:'replay',takeback:'replay',about:'about',contact:'contact'};
     const redirect = () => {
       const key = location.hash.slice(1);
       if(Object.prototype.hasOwnProperty.call(legacy,key)) location.replace(legacy[key]+'.html');
     };
     redirect();
     addEventListener('hashchange',redirect);
-    const buttons = all('.buttons button');
-    const setLayout = list => {
-      one('.grid').classList.toggle('list',list);
-      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(list))));
-    };
-    one('.buttons').hidden = false;
-    buttons.forEach((b,i)=>b.onclick=()=>{
-      setLayout(Boolean(i));
-      try {sessionStorage.setItem('portfolio-layout',i?'list':'grid')} catch {}
-    });
-    try { setLayout(sessionStorage.getItem('portfolio-layout')==='list') } catch {}
   }
   const copy = one('#copy');
-  if(navigator.clipboard) {
+  if(copy && navigator.clipboard) {
     copy.hidden=false;
     let timer;
     copy.onclick=async()=>{

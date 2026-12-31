@@ -9,6 +9,39 @@
       const key = location.hash.slice(1);
       if(Object.prototype.hasOwnProperty.call(legacy,key)) location.replace(legacy[key]+'.html');
     };
+    const cinema=one('#cinema');
+    if(cinema?.showModal){
+      const player=cinema.querySelector('video');
+      const [chapters,file]=cinema.querySelectorAll('a');
+      for(const link of all('.film')){
+        link.setAttribute('aria-haspopup','dialog');
+        link.addEventListener('click',e=>{
+          if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+          e.preventDefault();
+          const article=link.closest('article');
+          const title=article.querySelector('h3').textContent;
+          one('#film-title').textContent=title;
+          player.setAttribute('aria-label',title+' assembly');
+          chapters.href=link.href;
+          file.href=player.src=article.id.slice(8)+'.mp4';
+          cinema.showModal();
+          player.play().catch(()=>{});
+        });
+      }
+      cinema.querySelector('button').onclick=()=>cinema.close();
+      cinema.addEventListener('click',e=>{
+        if(e.target!==cinema)return;
+        const r=cinema.getBoundingClientRect();
+        if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cinema.close();
+      });
+      function resetMovie(){
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+      cinema.addEventListener('close',resetMovie);
+      addEventListener('pagehide',()=>{if(cinema.open){cinema.close();resetMovie()}});
+    }
     redirect();
     addEventListener('hashchange',redirect);
   }

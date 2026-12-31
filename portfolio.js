@@ -22,6 +22,7 @@
           const title=article.querySelector('h3').textContent;
           one('#film-title').textContent=title;
           player.setAttribute('aria-label',title+' assembly');
+          player.poster=article.id==='project-archer'?'images/lever.webp':'images/forklift.webp';
           chapters.href=link.href;
           file.href=player.src=article.id.slice(8)+'.mp4';
           cinema.showModal();
